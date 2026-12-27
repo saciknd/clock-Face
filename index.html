@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#000000">
+    <title>Rolex‑Style Steel Watch Clock</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right)
+                     env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        .app {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3vmin;
+            padding: 2vmin;
+        }
+
+        /* ===== CLOCK STAGE ===== */
+        .clock-stage {
+            position: relative;
+            width: min(78vmin, 420px);
+            height: min(78vmin, 420px);
+            flex: 0 0 auto;
+        }
+
+        @media (orientation: landscape) and (max-height: 600px) {
+            .clock-stage {
+                width: min(56vh, 340px);
+                height: min(56vh, 340px);
+            }
+        }
+
+        .analog-clock {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            background:
+                radial-gradient(circle at 30% 25%, #ffffff 0%, #d9d9d9 18%, #a8a8a8 42%, #6e6e6e 70%, #3a3a3a 100%);
+            padding: 4.5%;
+            box-shadow:
+                0 0 0 1.5px #4a4a4a,
+                0 0 0 3.5px #bdbdbd,
+                0 0 0 5px #6e6e6e,
+                0 14px 34px rgba(0,0,0,0.8),
+                inset 0 0 20px rgba(0,0,0,0.6);
+        }
+
+        .dial {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #2a2a2a 0%, #111 45%, #000 100%);
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.9),
+                        inset 0 0 8px rgba(200,200,200,0.15);
+        }
+
+        .dial::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(255,255,255,0.035) 0deg 3deg,
+                rgba(0,0,0,0.0) 3deg 6deg
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .dial::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.02) 35%, transparent 55%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* ===== APPLIED INDICES ===== */
+        .markings {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .marking {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 2.3%;
+            height: 6.2%;
+            background: linear-gradient(180deg, #ffffff 0%, #d4d4d4 45%, #7a7a7a 100%);
+            border-radius: 1.5px;
+            box-shadow: 0 0 4px rgba(220,220,220,0.6), 0 1px 2px rgba(0,0,0,0.8);
+        }
+        .marking-hour {
+            width: 3.1%;
+            height: 8.5%;
+            box-shadow: 0 0 6px rgba(230,230,230,0.8), 0 1px 3px rgba(0,0,0,0.9);
+        }
+        .marking-12 {
+            width: 0 !important;
+            height: 0 !important;
+            background: none !important;
+            border-left: 0.85vmin solid transparent;
+            border-right: 0.85vmin solid transparent;
+            border-bottom: 2vmin solid #d4d4d4;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            filter: drop-shadow(0 0 5px rgba(220,220,220,0.8));
+        }
+
+        /* ===== CROWN & TEXT ===== */
+        .crown-logo {
+            position: absolute;
+            top: 19%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 8;
+            pointer-events: none;
+        }
+        .crown-logo svg { width: 5.5vmin; height: 4.2vmin; }
+
+        .dial-text {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 8;
+            font-size: clamp(6px, 1.5vmin, 10px);
+            letter-spacing: 0.25vmin;
+            color: #e0e0e0;
+            text-shadow: 0 0 3px rgba(200,200,200,0.6);
+            font-weight: 600;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .dial-text.top { top: 37%; }
+        .dial-text.bottom { bottom: 20%; }
+        .dial-text.model { bottom: 26.5%; font-size: clamp(5px, 1.25vmin, 8px); color: #bdbdbd; }
+
+        .date-window {
+            position: absolute;
+            right: 10.5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5.5vmin;
+            height: 4.2vmin;
+            background: #fff;
+            border: 0.4vmin solid #c0c0c0;
+            border-radius: 2px;
+            z-index: 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2vmin;
+            font-weight: 700;
+            color: #111;
+            font-family: Georgia, serif;
+            box-shadow: 0 0 6px rgba(0,0,0,0.8), inset 0 0 4px rgba(0,0,0,0.15);
+        }
+
+        /* ===== HANDS ===== */
+        .hand-wrap {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            transform-origin: center center;
+            pointer-events: none;
+            will-change: transform;
+        }
+        #hour-wrap   { z-index: 15; }
+        #minute-wrap { z-index: 13; }
+        #second-wrap { z-index: 12; }
+
+        .hand-bar {
+            position: absolute;
+            left: 50%;
+            bottom: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.85));
+        }
+
+        .hour-bar {
+            width: 1.5vmin;
+            height: 16vmin;
+            background: linear-gradient(90deg, #9a9a9a 0%, #ffffff 35%, #e8e8e8 50%, #ffffff 65%, #9a9a9a 100%);
+            border: 1px solid #7a7a7a;
+            border-radius: 4px 4px 2px 2px;
+        }
+        .hour-bar::before {
+            content: '';
+            position: absolute;
+            top: -1.2vmin;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3.4vmin;
+            height: 3.4vmin;
+            border-radius: 50%;
+            border: 0.75vmin solid #e8e8e8;
+            background: transparent;
+            box-shadow: 0 0 6px rgba(220,220,220,0.7);
+        }
+        .hour-bar::after {
+            content: '';
+            position: absolute;
+            top: -0.4vmin;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1.1vmin;
+            height: 2.6vmin;
+            background: #e8e8e8;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .minute-bar {
+            width: 1.1vmin;
+            height: 24vmin;
+            background: linear-gradient(90deg, #9a9a9a 0%, #ffffff 35%, #e8e8e8 50%, #ffffff 65%, #9a9a9a 100%);
+            border: 1px solid #7a7a7a;
+            border-radius: 3px 3px 1px 1px;
+        }
+        .minute-bar::after {
+            content: '';
+            position: absolute;
+            top: -0.6vmin;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1.5vmin;
+            height: 2.2vmin;
+            background: #e8e8e8;
+            border-radius: 50%;
+        }
+
+        .second-bar {
+            width: 0.4vmin;
+            height: 26vmin;
+            background: #d4d4d4;
+            border-radius: 1px;
+        }
+        .second-bar::after {
+            content: '';
+            position: absolute;
+            bottom: 4.5vmin;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1.9vmin;
+            height: 1.9vmin;
+            background: #d4d4d4;
+            border-radius: 50%;
+            border: 0.4vmin solid #8a8a8a;
+            box-shadow: 0 0 8px rgba(220,220,220,0.9);
+        }
+
+        .clock-center {
+            position: absolute;
+            width: 3vmin;
+            height: 3vmin;
+            background: radial-gradient(circle, #ffffff 0%, #d4d4d4 50%, #7a7a7a 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 25;
+            box-shadow: 0 0 8px rgba(220,220,220,0.9);
+        }
+
+        /* ===== TIMEZONE + DIGITAL ===== */
+        .tz-pill {
+            display: flex;
+            align-items: center;
+            gap: 1.2vmin;
+            padding: 1.2vmin 2.6vmin;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(200,200,200,0.35);
+            border-radius: 100px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            max-width: 92vw;
+        }
+        .tz-pill:active { background: rgba(255,255,255,0.16); }
+
+        .tz-pill .tz-label {
+            font-size: clamp(11px, 2.4vmin, 16px);
+            letter-spacing: 0.1em;
+            color: #e0e0e0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 68vw;
+        }
+        .tz-pill .chevron {
+            width: 2vmin;
+            height: 2vmin;
+            fill: #bdbdbd;
+            flex: 0 0 auto;
+        }
+
+        .digital-time {
+            font-size: clamp(28px, 11vmin, 64px);
+            font-weight: 300;
+            letter-spacing: 0.04em;
+            color: #fff;
+            text-shadow: 0 0 14px rgba(200,200,200,0.45);
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+        .digital-sub {
+            font-size: clamp(10px, 2.2vmin, 15px);
+            color: #8f8f9f;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-top: -1vmin;
+        }
+
+        /* ===== TOP-RIGHT BUTTONS ===== */
+        .top-buttons {
+            position: absolute;
+            top: calc(env(safe-area-inset-top) + 3vmin);
+            right: calc(env(safe-area-inset-right) + 3vmin);
+            display: flex;
+            gap: 2vmin;
+            z-index: 100;
+        }
+
+        .icon-btn {
+            width: 11vmin;
+            height: 11vmin;
+            max-width: 48px;
+            max-height: 48px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(200,200,200,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .icon-btn:active { background: rgba(255,255,255,0.2); }
+        .icon-btn svg {
+            width: 50%;
+            height: 50%;
+            fill: none;
+            stroke: #d4d4d4;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Wake lock active state = green glow */
+        .icon-btn.wake-active {
+            background: rgba(46, 213, 115, 0.25);
+            border-color: rgba(46, 213, 115, 0.7);
+            box-shadow: 0 0 12px rgba(46, 213, 115, 0.6);
+        }
+        .icon-btn.wake-active svg { stroke: #2ed573; }
+
+        .icon-btn.wake-unsupported {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* ===== TIMEZONE MODAL ===== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 200;
+        }
+        .modal-backdrop.open { display: flex; }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 520px;
+            max-height: 80vh;
+            background: #1a1a2e;
+            border-radius: 20px 20px 0 0;
+            padding: 3vmin 3vmin calc(3vmin + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.6);
+            animation: slideUp 0.25s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to   { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 2vmin;
+            border-bottom: 1px solid rgba(200,200,200,0.2);
+            flex: 0 0 auto;
+        }
+        .modal-title {
+            font-size: clamp(14px, 3vmin, 18px);
+            letter-spacing: 0.1em;
+            color: #d9d9d9;
+            text-transform: uppercase;
+        }
+        .modal-close {
+            width: 8vmin;
+            height: 8vmin;
+            max-width: 40px;
+            max-height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            border: none;
+            color: #d4d4d4;
+            font-size: 3.5vmin;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:active { background: rgba(255,255,255,0.18); }
+
+        .tz-list {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 2vmin;
+            padding-right: 1vmin;
+        }
+
+        .tz-item {
+            padding: 2.4vmin 2vmin;
+            font-size: clamp(13px, 2.8vmin, 17px);
+            color: #cfcfcf;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.15s ease;
+        }
+        .tz-item:active { background: rgba(255,255,255,0.08); }
+        .tz-item.selected {
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+        }
+        .tz-item.selected::after {
+            content: '✓';
+            color: #d4d4d4;
+            font-weight: 700;
+        }
+        .tz-item.tz-gmt {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .tz-list::-webkit-scrollbar { width: 4px; }
+        .tz-list::-webkit-scrollbar-thumb {
+            background: rgba(200,200,200,0.3);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Top-right buttons: wake lock + fullscreen -->
+        <div class="top-buttons">
+            <button class="icon-btn" id="wakeBtn" aria-label="Toggle screen wake lock" title="Keep screen awake">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    <circle cx="12" cy="12" r="4"/>
+                </svg>
+            </button>
+            <button class="icon-btn" id="fsBtn" aria-label="Toggle fullscreen" title="Fullscreen">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="clock-stage">
+            <div class="analog-clock">
+                <div class="dial">
+                    <div class="crown-logo">
+                        <svg viewBox="0 0 60 44" xmlns="http://www.w3.org/2000/svg">
+                            <g fill="#d4d4d4">
+                                <ellipse cx="30" cy="10" rx="6" ry="7"/>
+                                <ellipse cx="18" cy="14" rx="5" ry="6" transform="rotate(-30 18 14)"/>
+                                <ellipse cx="42" cy="14" rx="5" ry="6" transform="rotate(30 42 14)"/>
+                                <ellipse cx="10" cy="22" rx="4" ry="5" transform="rotate(-50 10 22)"/>
+                                <ellipse cx="50" cy="22" rx="4" ry="5" transform="rotate(50 50 22)"/>
+                                <rect x="24" y="28" width="12" height="10" rx="3"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="dial-text top">ROLEX</div>
+                    <div class="dial-text model">OYSTER PERPETUAL</div>
+                    <div class="dial-text bottom">SUBMARINER</div>
+                    <div class="date-window" id="date-window">1</div>
+
+                    <div class="markings" id="markings"></div>
+
+                    <div class="hand-wrap" id="hour-wrap">
+                        <div class="hand-bar hour-bar"></div>
+                    </div>
+                    <div class="hand-wrap" id="minute-wrap">
+                        <div class="hand-bar minute-bar"></div>
+                    </div>
+                    <div class="hand-wrap" id="second-wrap">
+                        <div class="hand-bar second-bar"></div>
+                    </div>
+                    <div class="clock-center"></div>
+                </div>
+            </div>
+        </div>
+
+        <button class="tz-pill" id="tzPill" aria-label="Change time zone">
+            <span class="tz-label" id="tzLabel">UK / GMT (UTC+0)</span>
+            <svg class="chevron" viewBox="0 0 24 24">
+                <path d="M7 10l5 5 5-5z"/>
+            </svg>
+        </button>
+
+        <div class="digital-time" id="digitalTime">00:00:00</div>
+        <div class="digital-sub" id="digitalSub">UK / GMT (UTC+0)</div>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <span class="modal-title">Select Time Zone</span>
+                <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+            </div>
+            <div class="tz-list" id="tzList"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== TIME ZONES =====
+        const TIMEZONES = [
+            { value: 0,   label: 'UK / GMT (UTC+0)', gmt: true },
+            { value: -12, label: 'Baker Island (UTC-12)' },
+            { value: -11, label: 'American Samoa (UTC-11)' },
+            { value: -10, label: 'Hawaii (UTC-10)' },
+            { value: -9,  label: 'Alaska (UTC-9)' },
+            { value: -8,  label: 'Pacific Time (UTC-8)' },
+            { value: -7,  label: 'Mountain Time (UTC-7)' },
+            { value: -6,  label: 'Central Time (UTC-6)' },
+            { value: -5,  label: 'Eastern Time (UTC-5)' },
+            { value: -4,  label: 'Atlantic Time (UTC-4)' },
+            { value: -3,  label: 'Brazil (UTC-3)' },
+            { value: -2,  label: 'Mid-Atlantic (UTC-2)' },
+            { value: -1,  label: 'Azores (UTC-1)' },
+            { value: 1,   label: 'United Kingdom (UTC+1)' },
+            { value: 2,   label: 'Europe (UTC+2)' },
+            { value: 3,   label: 'Moscow (UTC+3)' },
+            { value: 3.5, label: 'Iran (UTC+3:30)' },
+            { value: 4,   label: 'Dubai (UTC+4)' },
+            { value: 4.5, label: 'Afghanistan (UTC+4:30)' },
+            { value: 5,   label: 'Pakistan (UTC+5)' },
+            { value: 5.5, label: 'India (UTC+5:30)' },
+            { value: 5.75,label: 'Nepal (UTC+5:45)' },
+            { value: 6,   label: 'Bangladesh (UTC+6)' },
+            { value: 6.5, label: 'Myanmar (UTC+6:30)' },
+            { value: 7,   label: 'Thailand (UTC+7)' },
+            { value: 8,   label: 'Philippines (UTC+8)' },
+            { value: 8.5, label: 'North Korea (UTC+8:30)' },
+            { value: 9,   label: 'Japan (UTC+9)' },
+            { value: 9.5, label: 'Australia Central (UTC+9:30)' },
+            { value: 10,  label: 'Australia East (UTC+10)' },
+            { value: 10.5,label: 'Lord Howe Island (UTC+10:30)' },
+            { value: 11,  label: 'Solomon Islands (UTC+11)' },
+            { value: 12,  label: 'New Zealand (UTC+12)' },
+            { value: 13,  label: 'Tonga (UTC+13)' },
+            { value: 14,  label: 'Kiribati (UTC+14)' }
+        ];
+
+        const hourWrap    = document.getElementById('hour-wrap');
+        const minuteWrap  = document.getElementById('minute-wrap');
+        const secondWrap  = document.getElementById('second-wrap');
+        const markingsBox = document.getElementById('markings');
+        const dateWindow  = document.getElementById('date-window');
+        const digitalTime = document.getElementById('digitalTime');
+        const digitalSub  = document.getElementById('digitalSub');
+        const tzLabel     = document.getElementById('tzLabel');
+        const tzPill      = document.getElementById('tzPill');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const modalClose  = document.getElementById('modalClose');
+        const tzList      = document.getElementById('tzList');
+        const fsBtn       = document.getElementById('fsBtn');
+        const wakeBtn     = document.getElementById('wakeBtn');
+
+        // ===== DEFAULT: UK / GMT (UTC+0) =====
+        let selectedOffset = 0;
+        let selectedName = 'UK / GMT (UTC+0)';
+
+        // ===== WAKE LOCK STATE =====
+        let wakeLock = null;
+        let isWakeLockActive = false;
+        let wakeLockSupported = 'wakeLock' in navigator;
+
+        // ===== BUILD INDICES =====
+        function createClockMarkings(container) {
+            const count = 12;
+            const radiusPct = 42;
+
+            for (let i = 0; i < count; i++) {
+                const angleDeg = i * 30;
+                const mark = document.createElement('div');
+                mark.className = 'marking' + (i % 3 === 0 ? ' marking-hour' : '');
+                if (i === 0) mark.classList.add('marking-12');
+
+                const rad = (angleDeg - 90) * Math.PI / 180;
+                const cx = 50 + radiusPct * Math.cos(rad);
+                const cy = 50 + radiusPct * Math.sin(rad);
+
+                mark.style.left = cx + '%';
+                mark.style.top  = cy + '%';
+                const rot = i === 0 ? 0 : angleDeg;
+                mark.style.transform = `translate(-50%, -50%) rotate(${rot}deg)`;
+
+                container.appendChild(mark);
+            }
+        }
+
+        function getTimeForTimezone(offsetHours) {
+            const now = new Date();
+            const utcTime = now.getTime() + now.getTimezoneOffset() * 60000;
+            return new Date(utcTime + offsetHours * 3600000);
+        }
+
+        function updateHands(now) {
+            const h = now.getHours();
+            const m = now.getMinutes();
+            const s = now.getSeconds();
+            const ms = now.getMilliseconds();
+
+            const secondAngle = (s + ms / 1000) * 6;
+            const minuteAngle = (m + s / 60) * 6;
+            const hourAngle   = ((h % 12) + m / 60) * 30;
+
+            secondWrap.style.transform = `rotate(${secondAngle}deg)`;
+            minuteWrap.style.transform = `rotate(${minuteAngle}deg)`;
+            hourWrap.style.transform   = `rotate(${hourAngle}deg)`;
+        }
+
+        function formatTime(date) {
+            return String(date.getHours()).padStart(2, '0') + ':' +
+                   String(date.getMinutes()).padStart(2, '0') + ':' +
+                   String(date.getSeconds()).padStart(2, '0');
+        }
+
+        function tick() {
+            const tzTime = getTimeForTimezone(selectedOffset);
+            updateHands(tzTime);
+            digitalTime.textContent = formatTime(tzTime);
+            dateWindow.textContent = tzTime.getDate();
+            requestAnimationFrame(tick);
+        }
+
+        function buildTzList() {
+            tzList.innerHTML = '';
+            TIMEZONES.forEach(tz => {
+                const item = document.createElement('div');
+                item.className = 'tz-item' + (tz.gmt ? ' tz-gmt' : '') + (tz.value === selectedOffset ? ' selected' : '');
+                item.textContent = tz.label;
+                item.addEventListener('click', () => {
+                    selectedOffset = tz.value;
+                    selectedName = tz.label;
+                    tzLabel.textContent = tz.label;
+                    digitalSub.textContent = tz.label;
+                    closeModal();
+                    tzList.querySelectorAll('.tz-item').forEach(el => el.classList.remove('selected'));
+                    item.classList.add('selected');
+                });
+                tzList.appendChild(item);
+            });
+        }
+
+        function openModal() { modalBackdrop.classList.add('open'); }
+        function closeModal() { modalBackdrop.classList.remove('open'); }
+
+        // ===== FULLSCREEN =====
+        function toggleFullscreen() {
+            const doc = document.documentElement;
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                if (doc.requestFullscreen) doc.requestFullscreen();
+                else if (doc.webkitRequestFullscreen) doc.webkitRequestFullscreen();
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+        }
+
+        function onFullscreenChange() {
+            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+            fsBtn.style.background = isFs ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.08)';
+        }
+
+        // ===== WAKE LOCK =====
+        async function requestWakeLock() {
+            if (!wakeLockSupported) return false;
+            try {
+                wakeLock = await navigator.wakeLock.request('screen');
+                isWakeLockActive = true;
+                wakeLock.addEventListener('release', () => {
+                    isWakeLockActive = false;
+                    updateWakeBtn();
+                });
+                updateWakeBtn();
+                return true;
+            } catch (err) {
+                console.warn('Wake lock request failed:', err);
+                isWakeLockActive = false;
+                updateWakeBtn();
+                return false;
+            }
+        }
+
+        async function releaseWakeLock() {
+            if (wakeLock) {
+                try { await wakeLock.release(); } catch (e) {}
+                wakeLock = null;
+            }
+            isWakeLockActive = false;
+            updateWakeBtn();
+        }
+
+        async function toggleWakeLock() {
+            if (!wakeLockSupported) return;
+            if (isWakeLockActive) {
+                await releaseWakeLock();
+            } else {
+                await requestWakeLock();
+            }
+        }
+
+        function updateWakeBtn() {
+            if (isWakeLockActive) {
+                wakeBtn.classList.add('wake-active');
+                wakeBtn.setAttribute('aria-pressed', 'true');
+            } else {
+                wakeBtn.classList.remove('wake-active');
+                wakeBtn.setAttribute('aria-pressed', 'false');
+            }
+        }
+
+        function initWakeLock() {
+            if (!wakeLockSupported) {
+                wakeBtn.classList.add('wake-unsupported');
+                wakeBtn.title = 'Screen Wake Lock not supported in this browser';
+                wakeBtn.disabled = true;
+                return;
+            }
+            wakeBtn.addEventListener('click', toggleWakeLock);
+
+            // Re-acquire wake lock when page becomes visible again
+            // (browsers release it automatically when the tab is hidden)
+            document.addEventListener('visibilitychange', async () => {
+                if (isWakeLockActive && document.visibilityState === 'visible') {
+                    // Only re-request if we previously had it active
+                    await requestWakeLock();
+                }
+            });
+
+            // Try to acquire automatically on first user interaction
+            // (many browsers require a user gesture for wakeLock.request)
+            const autoAcquire = async () => {
+                if (!isWakeLockActive) {
+                    await requestWakeLock();
+                }
+                document.removeEventListener('pointerdown', autoAcquire);
+                document.removeEventListener('touchstart', autoAcquire);
+                document.removeEventListener('keydown', autoAcquire);
+            };
+            document.addEventListener('pointerdown', autoAcquire, { once: true });
+            document.addEventListener('touchstart', autoAcquire, { once: true });
+            document.addEventListener('keydown', autoAcquire, { once: true });
+        }
+
+        function init() {
+            createClockMarkings(markingsBox);
+            buildTzList();
+            tzLabel.textContent = selectedName;
+            digitalSub.textContent = selectedName;
+
+            tzPill.addEventListener('click', openModal);
+            modalClose.addEventListener('click', closeModal);
+            modalBackdrop.addEventListener('click', (e) => {
+                if (e.target === modalBackdrop) closeModal();
+            });
+            fsBtn.addEventListener('click', toggleFullscreen);
+
+            document.addEventListener('fullscreenchange', onFullscreenChange);
+            document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+            initWakeLock();
+
+            let lastTouch = 0;
+            document.addEventListener('touchend', (e) => {
+                const now = Date.now();
+                if (now - lastTouch < 300) e.preventDefault();
+                lastTouch = now;
+            }, { passive: false });
+
+            requestAnimationFrame(tick);
+        }
+
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
