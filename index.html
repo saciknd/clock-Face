@@ -18,6 +18,7 @@
             color: #fff;
             user-select: none;
             -webkit-user-select: none;
+            transition: background 0.4s ease;
         }
 
         body {
@@ -69,6 +70,7 @@
                 0 0 0 5px #6e6e6e,
                 0 14px 34px rgba(0,0,0,0.8),
                 inset 0 0 20px rgba(0,0,0,0.6);
+            transition: background 0.4s ease, box-shadow 0.4s ease;
         }
 
         .dial {
@@ -80,6 +82,7 @@
             background: radial-gradient(circle at 50% 50%, #2a2a2a 0%, #111 45%, #000 100%);
             box-shadow: inset 0 0 40px rgba(0,0,0,0.9),
                         inset 0 0 8px rgba(200,200,200,0.15);
+            transition: background 0.4s ease, box-shadow 0.4s ease;
         }
 
         .dial::before {
@@ -94,6 +97,7 @@
             );
             pointer-events: none;
             z-index: 1;
+            transition: opacity 0.4s ease;
         }
 
         .dial::after {
@@ -104,6 +108,7 @@
             background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.02) 35%, transparent 55%);
             pointer-events: none;
             z-index: 2;
+            transition: opacity 0.4s ease;
         }
 
         /* ===== APPLIED INDICES ===== */
@@ -124,6 +129,7 @@
             background: linear-gradient(180deg, #ffffff 0%, #d4d4d4 45%, #7a7a7a 100%);
             border-radius: 1.5px;
             box-shadow: 0 0 4px rgba(220,220,220,0.6), 0 1px 2px rgba(0,0,0,0.8);
+            transition: background 0.4s ease, box-shadow 0.4s ease;
         }
         .marking-hour {
             width: 3.1%;
@@ -140,6 +146,7 @@
             border-radius: 0 !important;
             box-shadow: none !important;
             filter: drop-shadow(0 0 5px rgba(220,220,220,0.8));
+            transition: border-color 0.4s ease;
         }
 
         /* ===== CROWN & TEXT ===== */
@@ -150,8 +157,10 @@
             transform: translateX(-50%);
             z-index: 8;
             pointer-events: none;
+            transition: opacity 0.4s ease;
         }
         .crown-logo svg { width: 5.5vmin; height: 4.2vmin; }
+        .crown-logo svg g { transition: fill 0.4s ease; }
 
         .dial-text {
             position: absolute;
@@ -165,6 +174,7 @@
             font-weight: 600;
             pointer-events: none;
             white-space: nowrap;
+            transition: color 0.4s ease, text-shadow 0.4s ease;
         }
         .dial-text.top { top: 37%; }
         .dial-text.bottom { bottom: 20%; }
@@ -189,6 +199,7 @@
             color: #111;
             font-family: Georgia, serif;
             box-shadow: 0 0 6px rgba(0,0,0,0.8), inset 0 0 4px rgba(0,0,0,0.15);
+            transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
         }
 
         /* ===== HANDS ===== */
@@ -211,6 +222,7 @@
             transform: translateX(-50%);
             border-radius: 2px;
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.85));
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
         .hour-bar {
@@ -232,6 +244,7 @@
             border: 0.75vmin solid #e8e8e8;
             background: transparent;
             box-shadow: 0 0 6px rgba(220,220,220,0.7);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
         }
         .hour-bar::after {
             content: '';
@@ -244,6 +257,7 @@
             background: #e8e8e8;
             border-radius: 50%;
             z-index: 2;
+            transition: background 0.4s ease;
         }
 
         .minute-bar {
@@ -263,6 +277,7 @@
             height: 2.2vmin;
             background: #e8e8e8;
             border-radius: 50%;
+            transition: background 0.4s ease;
         }
 
         .second-bar {
@@ -283,6 +298,7 @@
             border-radius: 50%;
             border: 0.4vmin solid #8a8a8a;
             box-shadow: 0 0 8px rgba(220,220,220,0.9);
+            transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
         }
 
         .clock-center {
@@ -296,6 +312,7 @@
             transform: translate(-50%, -50%);
             z-index: 25;
             box-shadow: 0 0 8px rgba(220,220,220,0.9);
+            transition: background 0.4s ease, box-shadow 0.4s ease;
         }
 
         /* ===== TIMEZONE + DIGITAL ===== */
@@ -308,7 +325,7 @@
             border: 1px solid rgba(200,200,200,0.35);
             border-radius: 100px;
             cursor: pointer;
-            transition: background 0.2s ease;
+            transition: background 0.2s ease, border-color 0.4s ease;
             max-width: 92vw;
         }
         .tz-pill:active { background: rgba(255,255,255,0.16); }
@@ -321,12 +338,14 @@
             overflow: hidden;
             text-overflow: ellipsis;
             max-width: 68vw;
+            transition: color 0.4s ease;
         }
         .tz-pill .chevron {
             width: 2vmin;
             height: 2vmin;
             fill: #bdbdbd;
             flex: 0 0 auto;
+            transition: fill 0.4s ease;
         }
 
         .digital-time {
@@ -337,6 +356,7 @@
             text-shadow: 0 0 14px rgba(200,200,200,0.45);
             font-variant-numeric: tabular-nums;
             line-height: 1;
+            transition: color 0.4s ease, text-shadow 0.4s ease;
         }
         .digital-sub {
             font-size: clamp(10px, 2.2vmin, 15px);
@@ -344,6 +364,7 @@
             letter-spacing: 0.12em;
             text-transform: uppercase;
             margin-top: -1vmin;
+            transition: color 0.4s ease;
         }
 
         /* ===== TOP-RIGHT BUTTONS ===== */
@@ -368,7 +389,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: background 0.2s ease;
+            transition: background 0.2s ease, border-color 0.4s ease;
         }
         .icon-btn:active { background: rgba(255,255,255,0.2); }
         .icon-btn svg {
@@ -379,9 +400,9 @@
             stroke-width: 2;
             stroke-linecap: round;
             stroke-linejoin: round;
+            transition: stroke 0.4s ease;
         }
 
-        /* Wake lock active state = green glow */
         .icon-btn.wake-active {
             background: rgba(46, 213, 115, 0.25);
             border-color: rgba(46, 213, 115, 0.7);
@@ -394,6 +415,14 @@
             cursor: not-allowed;
         }
 
+        /* Dark mode button active */
+        .icon-btn.dark-active {
+            background: rgba(120, 120, 255, 0.22);
+            border-color: rgba(140, 140, 255, 0.7);
+            box-shadow: 0 0 12px rgba(120, 120, 255, 0.55);
+        }
+        .icon-btn.dark-active svg { stroke: #b0b0ff; }
+
         /* ===== TIMEZONE MODAL ===== */
         .modal-backdrop {
             position: fixed;
@@ -405,6 +434,7 @@
             align-items: flex-end;
             justify-content: center;
             z-index: 200;
+            transition: background 0.4s ease;
         }
         .modal-backdrop.open { display: flex; }
 
@@ -419,6 +449,7 @@
             flex-direction: column;
             box-shadow: 0 -10px 40px rgba(0,0,0,0.6);
             animation: slideUp 0.25s ease;
+            transition: background 0.4s ease;
         }
 
         @keyframes slideUp {
@@ -433,12 +464,14 @@
             padding-bottom: 2vmin;
             border-bottom: 1px solid rgba(200,200,200,0.2);
             flex: 0 0 auto;
+            transition: border-color 0.4s ease;
         }
         .modal-title {
             font-size: clamp(14px, 3vmin, 18px);
             letter-spacing: 0.1em;
             color: #d9d9d9;
             text-transform: uppercase;
+            transition: color 0.4s ease;
         }
         .modal-close {
             width: 8vmin;
@@ -454,6 +487,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: color 0.4s ease;
         }
         .modal-close:active { background: rgba(255,255,255,0.18); }
 
@@ -474,7 +508,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: background 0.15s ease;
+            transition: background 0.15s ease, color 0.4s ease, border-color 0.4s ease;
         }
         .tz-item:active { background: rgba(255,255,255,0.08); }
         .tz-item.selected {
@@ -496,12 +530,167 @@
             background: rgba(200,200,200,0.3);
             border-radius: 4px;
         }
+
+        /* ============================================================
+           DARK MODE — dims everything for night viewing
+           ============================================================ */
+        body.dark-mode {
+            background: #000;
+        }
+
+        body.dark-mode .analog-clock {
+            background:
+                radial-gradient(circle at 30% 25%, #6a6a6a 0%, #4a4a4a 18%, #2e2e2e 42%, #1a1a1a 70%, #0a0a0a 100%);
+            box-shadow:
+                0 0 0 1.5px #1a1a1a,
+                0 0 0 3.5px #3a3a3a,
+                0 0 0 5px #222,
+                0 14px 34px rgba(0,0,0,0.9),
+                inset 0 0 20px rgba(0,0,0,0.9);
+        }
+
+        body.dark-mode .dial {
+            background: radial-gradient(circle at 50% 50%, #0e0e0e 0%, #050505 45%, #000 100%);
+            box-shadow: inset 0 0 40px rgba(0,0,0,1),
+                        inset 0 0 8px rgba(80,80,80,0.12);
+        }
+
+        body.dark-mode .dial::before {
+            opacity: 0.4;
+        }
+
+        body.dark-mode .dial::after {
+            opacity: 0.25;
+        }
+
+        /* Dimmed silver indices */
+        body.dark-mode .marking {
+            background: linear-gradient(180deg, #6a6a6a 0%, #4a4a4a 45%, #2a2a2a 100%);
+            box-shadow: 0 0 3px rgba(80,80,80,0.4), 0 1px 2px rgba(0,0,0,0.9);
+        }
+        body.dark-mode .marking-hour {
+            box-shadow: 0 0 4px rgba(90,90,90,0.5), 0 1px 3px rgba(0,0,0,0.95);
+        }
+        body.dark-mode .marking-12 {
+            border-bottom-color: #5a5a5a;
+            filter: drop-shadow(0 0 4px rgba(90,90,90,0.6));
+        }
+
+        /* Dimmed crown and dial text */
+        body.dark-mode .crown-logo svg g {
+            fill: #5a5a5a;
+        }
+        body.dark-mode .dial-text {
+            color: #7a7a7a;
+            text-shadow: 0 0 2px rgba(80,80,80,0.4);
+        }
+        body.dark-mode .dial-text.model {
+            color: #6a6a6a;
+        }
+
+        /* Dimmed date window */
+        body.dark-mode .date-window {
+            background: #2a2a2a;
+            border-color: #5a5a5a;
+            color: #9a9a9a;
+            box-shadow: 0 0 4px rgba(0,0,0,0.9), inset 0 0 4px rgba(0,0,0,0.4);
+        }
+
+        /* Dimmed hands — softer silver, lower glow */
+        body.dark-mode .hour-bar,
+        body.dark-mode .minute-bar {
+            background: linear-gradient(90deg, #4a4a4a 0%, #8a8a8a 35%, #7a7a7a 50%, #8a8a8a 65%, #4a4a4a 100%);
+            border-color: #2a2a2a;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.95));
+        }
+        body.dark-mode .hour-bar::before {
+            border-color: #7a7a7a;
+            box-shadow: 0 0 4px rgba(100,100,100,0.4);
+        }
+        body.dark-mode .hour-bar::after {
+            background: #7a7a7a;
+        }
+        body.dark-mode .minute-bar::after {
+            background: #7a7a7a;
+        }
+        body.dark-mode .second-bar {
+            background: #7a7a7a;
+        }
+        body.dark-mode .second-bar::after {
+            background: #7a7a7a;
+            border-color: #3a3a3a;
+            box-shadow: 0 0 5px rgba(100,100,100,0.5);
+        }
+
+        /* Dimmed center cap */
+        body.dark-mode .clock-center {
+            background: radial-gradient(circle, #9a9a9a 0%, #6a6a6a 50%, #2a2a2a 100%);
+            box-shadow: 0 0 6px rgba(100,100,100,0.5);
+        }
+
+        /* Dimmed UI */
+        body.dark-mode .tz-pill {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(100,100,100,0.4);
+        }
+        body.dark-mode .tz-pill .tz-label {
+            color: #9a9a9a;
+        }
+        body.dark-mode .tz-pill .chevron {
+            fill: #6a6a6a;
+        }
+
+        body.dark-mode .digital-time {
+            color: #b0b0b0;
+            text-shadow: 0 0 10px rgba(100,100,100,0.35);
+        }
+        body.dark-mode .digital-sub {
+            color: #5a5a6a;
+        }
+
+        body.dark-mode .icon-btn {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(100,100,100,0.4);
+        }
+        body.dark-mode .icon-btn svg {
+            stroke: #8a8a8a;
+        }
+
+        /* Modal in dark mode */
+        body.dark-mode .modal-sheet {
+            background: #0a0a14;
+        }
+        body.dark-mode .modal-header {
+            border-bottom-color: rgba(100,100,100,0.2);
+        }
+        body.dark-mode .modal-title {
+            color: #9a9a9a;
+        }
+        body.dark-mode .modal-close {
+            color: #8a8a8a;
+        }
+        body.dark-mode .tz-item {
+            color: #8a8a8a;
+            border-bottom-color: rgba(100,100,100,0.1);
+        }
+        body.dark-mode .tz-item.selected {
+            color: #c0c0c0;
+            background: rgba(100,100,100,0.12);
+        }
+        body.dark-mode .tz-item.tz-gmt {
+            color: #c0c0c0;
+        }
     </style>
 </head>
 <body>
     <div class="app">
-        <!-- Top-right buttons: wake lock + fullscreen -->
+        <!-- Top-right buttons: dark mode + wake lock + fullscreen -->
         <div class="top-buttons">
+            <button class="icon-btn" id="darkBtn" aria-label="Toggle dark mode" title="Dark mode">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
             <button class="icon-btn" id="wakeBtn" aria-label="Toggle screen wake lock" title="Keep screen awake">
                 <svg viewBox="0 0 24 24">
                     <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -626,6 +815,7 @@
         const tzList      = document.getElementById('tzList');
         const fsBtn       = document.getElementById('fsBtn');
         const wakeBtn     = document.getElementById('wakeBtn');
+        const darkBtn     = document.getElementById('darkBtn');
 
         // ===== DEFAULT: UK / GMT (UTC+0) =====
         let selectedOffset = 0;
@@ -635,6 +825,9 @@
         let wakeLock = null;
         let isWakeLockActive = false;
         let wakeLockSupported = 'wakeLock' in navigator;
+
+        // ===== DARK MODE STATE =====
+        let darkMode = false;
 
         // ===== BUILD INDICES =====
         function createClockMarkings(container) {
@@ -791,17 +984,12 @@
             }
             wakeBtn.addEventListener('click', toggleWakeLock);
 
-            // Re-acquire wake lock when page becomes visible again
-            // (browsers release it automatically when the tab is hidden)
             document.addEventListener('visibilitychange', async () => {
                 if (isWakeLockActive && document.visibilityState === 'visible') {
-                    // Only re-request if we previously had it active
                     await requestWakeLock();
                 }
             });
 
-            // Try to acquire automatically on first user interaction
-            // (many browsers require a user gesture for wakeLock.request)
             const autoAcquire = async () => {
                 if (!isWakeLockActive) {
                     await requestWakeLock();
@@ -813,6 +1001,53 @@
             document.addEventListener('pointerdown', autoAcquire, { once: true });
             document.addEventListener('touchstart', autoAcquire, { once: true });
             document.addEventListener('keydown', autoAcquire, { once: true });
+        }
+
+        // ===== DARK MODE =====
+        function applyDarkMode(on) {
+            darkMode = on;
+            if (on) {
+                document.body.classList.add('dark-mode');
+                darkBtn.classList.add('dark-active');
+                darkBtn.setAttribute('aria-pressed', 'true');
+            } else {
+                document.body.classList.remove('dark-mode');
+                darkBtn.classList.remove('dark-active');
+                darkBtn.setAttribute('aria-pressed', 'false');
+            }
+            try { localStorage.setItem('rolexClockDark', on ? '1' : '0'); } catch (e) {}
+            // Update theme-color for mobile browser chrome
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', on ? '#000000' : '#000000');
+        }
+
+        function toggleDarkMode() {
+            applyDarkMode(!darkMode);
+        }
+
+        function initDarkMode() {
+            let saved = null;
+            try { saved = localStorage.getItem('rolexClockDark'); } catch (e) {}
+            // If nothing saved, follow the OS preference
+            if (saved === null) {
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                applyDarkMode(prefersDark);
+            } else {
+                applyDarkMode(saved === '1');
+            }
+            darkBtn.addEventListener('click', toggleDarkMode);
+
+            // React to OS theme changes (only if user hasn't explicitly set a preference)
+            if (window.matchMedia) {
+                const mq = window.matchMedia('(prefers-color-scheme: dark)');
+                const handler = (e) => {
+                    let userSet = null;
+                    try { userSet = localStorage.getItem('rolexClockDark'); } catch (err) {}
+                    if (userSet === null) applyDarkMode(e.matches);
+                };
+                if (mq.addEventListener) mq.addEventListener('change', handler);
+                else if (mq.addListener) mq.addListener(handler);
+            }
         }
 
         function init() {
@@ -832,6 +1067,7 @@
             document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 
             initWakeLock();
+            initDarkMode();
 
             let lastTouch = 0;
             document.addEventListener('touchend', (e) => {
