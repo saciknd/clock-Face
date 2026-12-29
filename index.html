@@ -83,6 +83,8 @@
             box-shadow: inset 0 0 40px rgba(0,0,0,0.9),
                         inset 0 0 8px rgba(200,200,200,0.15);
             transition: background 0.4s ease, box-shadow 0.4s ease;
+            /* Establish the dial as the sizing reference for children */
+            font-size: 0;
         }
 
         .dial::before {
@@ -159,7 +161,7 @@
             pointer-events: none;
             transition: opacity 0.4s ease;
         }
-        .crown-logo svg { width: 5.5vmin; height: 4.2vmin; }
+        .crown-logo svg { width: 7%; height: 5.4%; }
         .crown-logo svg g { transition: fill 0.4s ease; }
 
         .dial-text {
@@ -225,9 +227,11 @@
             transition: background 0.4s ease, border-color 0.4s ease;
         }
 
+        /* Hand dimensions in % of the dial so they scale correctly
+           on any viewport (phone, tablet, laptop). */
         .hour-bar {
-            width: 1.5vmin;
-            height: 16vmin;
+            width: 1.9%;
+            height: 20%;
             background: linear-gradient(90deg, #9a9a9a 0%, #ffffff 35%, #e8e8e8 50%, #ffffff 65%, #9a9a9a 100%);
             border: 1px solid #7a7a7a;
             border-radius: 4px 4px 2px 2px;
@@ -235,13 +239,13 @@
         .hour-bar::before {
             content: '';
             position: absolute;
-            top: -1.2vmin;
+            top: -1.6%;
             left: 50%;
             transform: translateX(-50%);
-            width: 3.4vmin;
-            height: 3.4vmin;
+            width: 4.2%;
+            height: 4.2%;
             border-radius: 50%;
-            border: 0.75vmin solid #e8e8e8;
+            border: 0.9% solid #e8e8e8;
             background: transparent;
             box-shadow: 0 0 6px rgba(220,220,220,0.7);
             transition: border-color 0.4s ease, box-shadow 0.4s ease;
@@ -249,11 +253,11 @@
         .hour-bar::after {
             content: '';
             position: absolute;
-            top: -0.4vmin;
+            top: -0.5%;
             left: 50%;
             transform: translateX(-50%);
-            width: 1.1vmin;
-            height: 2.6vmin;
+            width: 1.4%;
+            height: 3.2%;
             background: #e8e8e8;
             border-radius: 50%;
             z-index: 2;
@@ -261,8 +265,8 @@
         }
 
         .minute-bar {
-            width: 1.1vmin;
-            height: 24vmin;
+            width: 1.4%;
+            height: 30%;
             background: linear-gradient(90deg, #9a9a9a 0%, #ffffff 35%, #e8e8e8 50%, #ffffff 65%, #9a9a9a 100%);
             border: 1px solid #7a7a7a;
             border-radius: 3px 3px 1px 1px;
@@ -270,41 +274,41 @@
         .minute-bar::after {
             content: '';
             position: absolute;
-            top: -0.6vmin;
+            top: -0.8%;
             left: 50%;
             transform: translateX(-50%);
-            width: 1.5vmin;
-            height: 2.2vmin;
+            width: 1.9%;
+            height: 2.7%;
             background: #e8e8e8;
             border-radius: 50%;
             transition: background 0.4s ease;
         }
 
         .second-bar {
-            width: 0.4vmin;
-            height: 26vmin;
+            width: 0.5%;
+            height: 32%;
             background: #d4d4d4;
             border-radius: 1px;
         }
         .second-bar::after {
             content: '';
             position: absolute;
-            bottom: 4.5vmin;
+            bottom: 5.5%;
             left: 50%;
             transform: translateX(-50%);
-            width: 1.9vmin;
-            height: 1.9vmin;
+            width: 2.4%;
+            height: 2.4%;
             background: #d4d4d4;
             border-radius: 50%;
-            border: 0.4vmin solid #8a8a8a;
+            border: 0.5% solid #8a8a8a;
             box-shadow: 0 0 8px rgba(220,220,220,0.9);
             transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
         }
 
         .clock-center {
             position: absolute;
-            width: 3vmin;
-            height: 3vmin;
+            width: 3.8%;
+            height: 3.8%;
             background: radial-gradient(circle, #ffffff 0%, #d4d4d4 50%, #7a7a7a 100%);
             border-radius: 50%;
             top: 50%;
@@ -415,7 +419,6 @@
             cursor: not-allowed;
         }
 
-        /* Dark mode button active */
         .icon-btn.dark-active {
             background: rgba(120, 120, 255, 0.22);
             border-color: rgba(140, 140, 255, 0.7);
@@ -532,11 +535,9 @@
         }
 
         /* ============================================================
-           DARK MODE — dims everything for night viewing
+           DARK MODE
            ============================================================ */
-        body.dark-mode {
-            background: #000;
-        }
+        body.dark-mode { background: #000; }
 
         body.dark-mode .analog-clock {
             background:
@@ -554,16 +555,9 @@
             box-shadow: inset 0 0 40px rgba(0,0,0,1),
                         inset 0 0 8px rgba(80,80,80,0.12);
         }
+        body.dark-mode .dial::before { opacity: 0.4; }
+        body.dark-mode .dial::after { opacity: 0.25; }
 
-        body.dark-mode .dial::before {
-            opacity: 0.4;
-        }
-
-        body.dark-mode .dial::after {
-            opacity: 0.25;
-        }
-
-        /* Dimmed silver indices */
         body.dark-mode .marking {
             background: linear-gradient(180deg, #6a6a6a 0%, #4a4a4a 45%, #2a2a2a 100%);
             box-shadow: 0 0 3px rgba(80,80,80,0.4), 0 1px 2px rgba(0,0,0,0.9);
@@ -576,19 +570,10 @@
             filter: drop-shadow(0 0 4px rgba(90,90,90,0.6));
         }
 
-        /* Dimmed crown and dial text */
-        body.dark-mode .crown-logo svg g {
-            fill: #5a5a5a;
-        }
-        body.dark-mode .dial-text {
-            color: #7a7a7a;
-            text-shadow: 0 0 2px rgba(80,80,80,0.4);
-        }
-        body.dark-mode .dial-text.model {
-            color: #6a6a6a;
-        }
+        body.dark-mode .crown-logo svg g { fill: #5a5a5a; }
+        body.dark-mode .dial-text { color: #7a7a7a; text-shadow: 0 0 2px rgba(80,80,80,0.4); }
+        body.dark-mode .dial-text.model { color: #6a6a6a; }
 
-        /* Dimmed date window */
         body.dark-mode .date-window {
             background: #2a2a2a;
             border-color: #5a5a5a;
@@ -596,95 +581,54 @@
             box-shadow: 0 0 4px rgba(0,0,0,0.9), inset 0 0 4px rgba(0,0,0,0.4);
         }
 
-        /* Dimmed hands — softer silver, lower glow */
         body.dark-mode .hour-bar,
         body.dark-mode .minute-bar {
             background: linear-gradient(90deg, #4a4a4a 0%, #8a8a8a 35%, #7a7a7a 50%, #8a8a8a 65%, #4a4a4a 100%);
             border-color: #2a2a2a;
             filter: drop-shadow(0 2px 3px rgba(0,0,0,0.95));
         }
-        body.dark-mode .hour-bar::before {
-            border-color: #7a7a7a;
-            box-shadow: 0 0 4px rgba(100,100,100,0.4);
-        }
-        body.dark-mode .hour-bar::after {
-            background: #7a7a7a;
-        }
-        body.dark-mode .minute-bar::after {
-            background: #7a7a7a;
-        }
-        body.dark-mode .second-bar {
-            background: #7a7a7a;
-        }
+        body.dark-mode .hour-bar::before { border-color: #7a7a7a; box-shadow: 0 0 4px rgba(100,100,100,0.4); }
+        body.dark-mode .hour-bar::after { background: #7a7a7a; }
+        body.dark-mode .minute-bar::after { background: #7a7a7a; }
+        body.dark-mode .second-bar { background: #7a7a7a; }
         body.dark-mode .second-bar::after {
             background: #7a7a7a;
             border-color: #3a3a3a;
             box-shadow: 0 0 5px rgba(100,100,100,0.5);
         }
 
-        /* Dimmed center cap */
         body.dark-mode .clock-center {
             background: radial-gradient(circle, #9a9a9a 0%, #6a6a6a 50%, #2a2a2a 100%);
             box-shadow: 0 0 6px rgba(100,100,100,0.5);
         }
 
-        /* Dimmed UI */
         body.dark-mode .tz-pill {
             background: rgba(255,255,255,0.04);
             border-color: rgba(100,100,100,0.4);
         }
-        body.dark-mode .tz-pill .tz-label {
-            color: #9a9a9a;
-        }
-        body.dark-mode .tz-pill .chevron {
-            fill: #6a6a6a;
-        }
+        body.dark-mode .tz-pill .tz-label { color: #9a9a9a; }
+        body.dark-mode .tz-pill .chevron { fill: #6a6a6a; }
 
-        body.dark-mode .digital-time {
-            color: #b0b0b0;
-            text-shadow: 0 0 10px rgba(100,100,100,0.35);
-        }
-        body.dark-mode .digital-sub {
-            color: #5a5a6a;
-        }
+        body.dark-mode .digital-time { color: #b0b0b0; text-shadow: 0 0 10px rgba(100,100,100,0.35); }
+        body.dark-mode .digital-sub { color: #5a5a6a; }
 
         body.dark-mode .icon-btn {
             background: rgba(255,255,255,0.04);
             border-color: rgba(100,100,100,0.4);
         }
-        body.dark-mode .icon-btn svg {
-            stroke: #8a8a8a;
-        }
+        body.dark-mode .icon-btn svg { stroke: #8a8a8a; }
 
-        /* Modal in dark mode */
-        body.dark-mode .modal-sheet {
-            background: #0a0a14;
-        }
-        body.dark-mode .modal-header {
-            border-bottom-color: rgba(100,100,100,0.2);
-        }
-        body.dark-mode .modal-title {
-            color: #9a9a9a;
-        }
-        body.dark-mode .modal-close {
-            color: #8a8a8a;
-        }
-        body.dark-mode .tz-item {
-            color: #8a8a8a;
-            border-bottom-color: rgba(100,100,100,0.1);
-        }
-        body.dark-mode .tz-item.selected {
-            color: #c0c0c0;
-            background: rgba(100,100,100,0.12);
-        }
-        body.dark-mode .tz-item.tz-gmt {
-            color: #c0c0c0;
-        }
+        body.dark-mode .modal-sheet { background: #0a0a14; }
+        body.dark-mode .modal-header { border-bottom-color: rgba(100,100,100,0.2); }
+        body.dark-mode .modal-title { color: #9a9a9a; }
+        body.dark-mode .modal-close { color: #8a8a8a; }
+        body.dark-mode .tz-item { color: #8a8a8a; border-bottom-color: rgba(100,100,100,0.1); }
+        body.dark-mode .tz-item.selected { color: #c0c0c0; background: rgba(100,100,100,0.12); }
+        body.dark-mode .tz-item.tz-gmt { color: #c0c0c0; }
     </style>
 </head>
 <body>
     <div class="app">
-        <!-- Top-right buttons: dark mode + wake lock + fullscreen -->
         <div class="top-buttons">
             <button class="icon-btn" id="darkBtn" aria-label="Toggle dark mode" title="Dark mode">
                 <svg viewBox="0 0 24 24">
@@ -762,7 +706,6 @@
     </div>
 
     <script>
-        // ===== TIME ZONES =====
         const TIMEZONES = [
             { value: 0,   label: 'UK / GMT (UTC+0)', gmt: true },
             { value: -12, label: 'Baker Island (UTC-12)' },
@@ -817,19 +760,15 @@
         const wakeBtn     = document.getElementById('wakeBtn');
         const darkBtn     = document.getElementById('darkBtn');
 
-        // ===== DEFAULT: UK / GMT (UTC+0) =====
         let selectedOffset = 0;
         let selectedName = 'UK / GMT (UTC+0)';
 
-        // ===== WAKE LOCK STATE =====
         let wakeLock = null;
         let isWakeLockActive = false;
         let wakeLockSupported = 'wakeLock' in navigator;
 
-        // ===== DARK MODE STATE =====
         let darkMode = false;
 
-        // ===== BUILD INDICES =====
         function createClockMarkings(container) {
             const count = 12;
             const radiusPct = 42;
@@ -910,7 +849,6 @@
         function openModal() { modalBackdrop.classList.add('open'); }
         function closeModal() { modalBackdrop.classList.remove('open'); }
 
-        // ===== FULLSCREEN =====
         function toggleFullscreen() {
             const doc = document.documentElement;
             if (!document.fullscreenElement && !document.webkitFullscreenElement) {
@@ -927,7 +865,6 @@
             fsBtn.style.background = isFs ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.08)';
         }
 
-        // ===== WAKE LOCK =====
         async function requestWakeLock() {
             if (!wakeLockSupported) return false;
             try {
@@ -958,11 +895,8 @@
 
         async function toggleWakeLock() {
             if (!wakeLockSupported) return;
-            if (isWakeLockActive) {
-                await releaseWakeLock();
-            } else {
-                await requestWakeLock();
-            }
+            if (isWakeLockActive) await releaseWakeLock();
+            else await requestWakeLock();
         }
 
         function updateWakeBtn() {
@@ -991,9 +925,7 @@
             });
 
             const autoAcquire = async () => {
-                if (!isWakeLockActive) {
-                    await requestWakeLock();
-                }
+                if (!isWakeLockActive) await requestWakeLock();
                 document.removeEventListener('pointerdown', autoAcquire);
                 document.removeEventListener('touchstart', autoAcquire);
                 document.removeEventListener('keydown', autoAcquire);
@@ -1003,7 +935,6 @@
             document.addEventListener('keydown', autoAcquire, { once: true });
         }
 
-        // ===== DARK MODE =====
         function applyDarkMode(on) {
             darkMode = on;
             if (on) {
@@ -1016,19 +947,13 @@
                 darkBtn.setAttribute('aria-pressed', 'false');
             }
             try { localStorage.setItem('rolexClockDark', on ? '1' : '0'); } catch (e) {}
-            // Update theme-color for mobile browser chrome
-            const meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', on ? '#000000' : '#000000');
         }
 
-        function toggleDarkMode() {
-            applyDarkMode(!darkMode);
-        }
+        function toggleDarkMode() { applyDarkMode(!darkMode); }
 
         function initDarkMode() {
             let saved = null;
             try { saved = localStorage.getItem('rolexClockDark'); } catch (e) {}
-            // If nothing saved, follow the OS preference
             if (saved === null) {
                 const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
                 applyDarkMode(prefersDark);
@@ -1037,7 +962,6 @@
             }
             darkBtn.addEventListener('click', toggleDarkMode);
 
-            // React to OS theme changes (only if user hasn't explicitly set a preference)
             if (window.matchMedia) {
                 const mq = window.matchMedia('(prefers-color-scheme: dark)');
                 const handler = (e) => {
